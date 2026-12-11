@@ -4,12 +4,9 @@ return {
   dependencies = { { "nvim-tree/nvim-web-devicons", opts = {} } },
   lazy = false,
   config = function() 
-    vim.keymap.set("n", "<leader><leader>", vim.cmd.Oil)
     require("oil").setup({
       columns = {
 	"icon",
-	-- "permissions",
-	--"size",
 	"mtime",
       },
       win_options = {

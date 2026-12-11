@@ -1,14 +1,9 @@
-ZSH_DISABLE_COMPFIX=true
 export ZSH="$HOME/.oh-my-zsh"
-
+export EDITOR="nvim"
+ZSH_DISABLE_COMPFIX=true
 ZSH_THEME="robbyrussell"
 
-
 plugins=(git)
-
-source $ZSH/oh-my-zsh.sh
-source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-. "$HOME/.local/bin/env"
 
 autoload -Uz compinit && compinit
 autoload -Uz vcs_info
@@ -24,11 +19,24 @@ RPROMPT='${vcs_info_msg_0_}'
 export PATH="/home/tilt/.pixi/bin:$PATH"
 export PATH=$PATH:/usr/lib64/openmpi/bin
 
+nvim() {
+  local owner
+  owner=$(stat -c %U $1 2>/dev/null)
+  if [ $owner = "root" ]; then
+    sudoedit "$1"
+  else
+    command nvim "$1"
+  fi
+}
+
 alias vim="nvim"
 alias v="nvim ."
+
 alias p="cd ~/p"
-alias cmake_release="cmake -DCMAKE_BUILD_TYPE=Release"
+alias tcc="cd ~/p/tcc"
 alias cpp="cd ~/p/cpp"
 
-alias pcad="ssh -i ~/.ssh/id_ed25519.pub lftimm@pcad.inf.ufrgs.br"
+alias pcad="ssh -i ~/.ssh/id_ed25519 lftimm@pcad.inf.ufrgs.br"
 
+alias lnix="cd /etc/nixos/"
+alias nix-env=""
