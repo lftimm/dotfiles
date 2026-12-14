@@ -13,21 +13,16 @@ precmd_functions+=( precmd_vcs_info )
 setopt prompt_subst
 zstyle ':vcs_info:git:*' formats '%b'
 
-PROMPT=' %F{#11736D}%~ %F{#1793d1}❯%f '
+#PROMPT=' %F{#11736D}%~ %F{#1793d1}❯%f '
 RPROMPT='${vcs_info_msg_0_}'
+PROMPT="%B%F{15}%n%f%b%F{33}@%f%F{33}%m%f %F{39}%~%f%F{69} ❯%f "
 
 export PATH="/home/tilt/.pixi/bin:$PATH"
 export PATH=$PATH:/usr/lib64/openmpi/bin
 
-nvim() {
-  local owner
-  owner=$(stat -c %U $1 2>/dev/null)
-  if [ $owner = "root" ]; then
-    sudoedit "$1"
-  else
-    command nvim "$1"
-  fi
-}
+for f in "$HOME/p/dotfiles/scripts"/*.sh; do
+  [ -f "$f" ] && source "$f"
+done
 
 alias vim="nvim"
 alias v="nvim ."

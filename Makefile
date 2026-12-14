@@ -1,8 +1,12 @@
-
 kitty:
 	@ln -s kitty ~/.config/kitty
 
 nvim:
-	@ln -s nvim ~/.config/nvim 
+	@ln -s nvim ~/.config/nvim
 
-all: nvim kitty
+zsh:
+	@ln -s .zshrc ~/.zshrc
+
+all: nvim kitty zsh
+
+.PHONY: kitty nvim zsh
