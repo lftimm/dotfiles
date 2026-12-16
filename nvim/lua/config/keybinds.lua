@@ -26,6 +26,9 @@ end, { expr = true, desc = 'Accept completion' })
 vim.keymap.set("n","<C-,>","<C-w>>")
 vim.keymap.set("n","<C-.>","<C-w><")
 
+-- Tabs
+vim.keymap.set("n","<leader>t",":tabnew<CR>")
+
 -- Oil
 vim.keymap.set("n", "<leader><leader>", vim.cmd.Oil)
 vim.keymap.set("n", "<leader>s", function()
@@ -36,7 +39,7 @@ vim.keymap.set("n", "<leader>s", function()
 end, { expr = true, desc = "Split with Oil" })
 
 -- Persistence
-vim.keymap.set("n", "<leader>qs", function() require("persistence").load() end)
-vim.keymap.set("n", "<leader>qS", function() require("persistence").select() end)
-vim.keymap.set("n", "<leader>ql", function() require("persistence").load({ last = true }) end)
-vim.keymap.set("n", "<leader>qd", function() require("persistence").stop() end)
+vim.keymap.set("n", "<leader>l", function() require("persistence").load({ last = true }) end)
+-- vim.keymap.set("n", "<leader>qs", function() require("persistence").load() end)
+-- vim.keymap.set("n", "<leader>qS", function() require("persistence").select() end)
+-- vim.keymap.set("n", "<leader>qd", function() require("persistence").stop() end)
